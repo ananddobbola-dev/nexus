@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Hash & Encryption Analyzer Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode {
+            --light: #2d2d2d;
+            --dark: #f8f9fa;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body.dark-mode .container {
+            background: #1e1e1e;
+            color: #f8f9fa;
+        }
+
+        .header {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        body.dark-mode .tabs {
+            background: #2d2d2d;
+            border-bottom-color: #444;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 100px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 0.85em;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        body.dark-mode .tab {
+            color: #aaa;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        body.dark-mode .tab:hover {
+            background: #3d3d3d;
+        }
+
+        .tab.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        body.dark-mode .tab.active {
+            background: #1e1e1e;
+            color: var(--primary);
+        }
+
+        .content {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        body.dark-mode .input-group label {
+            color: #ddd;
+        }
+
+        .input-group textarea,
+        .input-group input[type="text"],
+        .input-group input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode .input-group textarea,
+        body.dark-mode .input-group input[type="text"] {
+            background: #2d2d2d;
+            border-color: #444;
+            color: #f8f9fa;
+        }
+
+        .input-group textarea:focus,
+        .input-group input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-small {
+            padding: 6px 15px;
+            font-size: 0.85em;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+
+        body.dark-mode .result-box {
+            background: #2d2d2d;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+            align-items: center;
+        }
+
+        body.dark-mode .result-row {
+            border-bottom-color: #444;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        body.dark-mode .result-label {
+            color: #ddd;
+        }
+
+        .result-value {
+            color: #212529;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        body.dark-mode .result-value {
+            color: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-primary {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .strength-weak {
+            background: #dc3545;
+        }
+
+        .strength-fair {
+            background: #ffc107;
+        }
+
+        .strength-good {
+            background: #17a2b8;
+        }
+
+        .strength-strong {
+            background: #28a745;
+        }
+
+        .algorithm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .algorithm-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .algorithm-card {
+            background: #2d2d2d;
+            border-color: #444;
+        }
+
+        .algorithm-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .algorithm-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .algorithm-card p {
+            font-size: 0.85em;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        body.dark-mode .algorithm-card p {
+            color: #aaa;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        body.dark-mode .comparison-table th,
+        body.dark-mode .comparison-table td {
+            border-bottom-color: #444;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        body.dark-mode .comparison-table th {
+            background: #2d2d2d;
+        }
+
+        .examples {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-radius: 8px;
+        }
+
+        body.dark-mode .examples {
+            background: #2d3748;
+        }
+
+        .examples h4 {
+            margin-bottom: 10px;
+            color: #0066cc;
+        }
+
+        body.dark-mode .examples h4 {
+            color: #6ba3ff;
+        }
+
+        .example-item {
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid var(--primary);
+        }
+
+        body.dark-mode .example-item {
+            background: #1e1e1e;
+        }
+
+        .example-item:hover {
+            background: #f0f8ff;
+            transform: translateX(5px);
+        }
+
+        body.dark-mode .example-item:hover {
+            background: #2d2d2d;
+        }
+
+        .example-label {
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .copy-btn {
+            background: var(--info);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #138496;
+        }
+
+        .file-drop-zone {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-drop-zone:hover,
+        .file-drop-zone.dragover {
+            border-color: var(--primary);
+            background: #f0f8ff;
+        }
+
+        body.dark-mode .file-drop-zone:hover,
+        body.dark-mode .file-drop-zone.dragover {
+            background: #2d3748;
+        }
+
+        .history-item {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .history-item {
+            background: #2d2d2d;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .decode-output {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        body.dark-mode .decode-output {
+            background: #2d2d2d;
+            border-color: #444;
+        }
+
+        .decode-section {
+            margin-bottom: 15px;
+        }
+
+        .decode-section h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .decode-section pre {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        body.dark-mode .decode-section pre {
+            background: #1e1e1e;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .algorithm-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+            <h1>🔐 Advanced Hash & Encryption Analyzer Pro</h1>
+            <p>Complete cryptographic analysis toolkit with 30+ algorithms</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('auto-detect')">🔍 Auto-Detect</button>
+            <button class="tab" onclick="switchTab('hash')">Hash Detection</button>
+            <button class="tab" onclick="switchTab('encryption')">Encryption Detection</button>
+            <button class="tab" onclick="switchTab('decoder')">Decoder</button>
+            <button class="tab" onclick="switchTab('encoder')">Encoder</button>
+            <button class="tab" onclick="switchTab('password')">Password</button>
+            <button class="tab" onclick="switchTab('file')">File Hash</button>
+            <button class="tab" onclick="switchTab('compare')">Compare</button>
+            <button class="tab" onclick="switchTab('multi')">Multi-Hash</button>
+            <button class="tab" onclick="switchTab('algorithms')">Algorithms</button>
+            <button class="tab" onclick="switchTab('history')">History</button>
+        </div>
+
+        <div class="content">
+            <!-- Auto-Detect Tab (NEW) -->
+            <div id="auto-detect-tab" class="tab-content active">
+                <div class="input-group">
+                    <label>🔍 Enter Any Hash or Encrypted String (Auto-Detection):</label>
+                    <textarea id="auto-detect-input"
+                        placeholder="Paste any hash or encrypted string here for automatic identification..."></textarea>
+                </div>
+                <button class="btn" onclick="autoDetectString()">🤖 Auto-Detect</button>
+                <button class="btn btn-secondary" onclick="clearResults('auto-detect')">Clear</button>
+                <div id="auto-detect-result" class="result-box"></div>
+
+                <div class="examples">
+                    <h4>📝 Example Strings to Try (Click to analyze):</h4>
+
+                    <div class="example-item" onclick="setExample('auto-detect', '5d41402abc4b2a76b9719d911017c592')">
+                        <span class="example-label">MD5 Hash</span>
+                        5d41402abc4b2a76b9719d911017c592
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('auto-detect', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')">
+                        <span class="example-label">SHA-256 Hash</span>
+                        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('auto-detect', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy')">
+                        <span class="example-label">bcrypt Hash</span>
+                        $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('auto-detect', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c')">
+                        <span class="example-label">JWT Token</span>
+                        eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0...
+                    </div>
+
+                    <div class="example-item" onclick="setExample('auto-detect', 'U2FsdGVkX1/R+WzJcxgvX/Iw==')">
+                        <span class="example-label">OpenSSL AES</span>
+                        U2FsdGVkX1/R+WzJcxgvX/Iw==
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hash Detection Tab -->
+            <div id="hash-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Hash String:</label>
+                    <textarea id="hash-input" placeholder="Paste your hash here..."></textarea>
+                </div>
+                <button class="btn" onclick="analyzeHash()">🔍 Analyze Hash</button>
+                <button class="btn btn-secondary" onclick="clearResults('hash')">Clear</button>
+                <div id="hash-result" class="result-box"></div>
+
+                <div class="examples">
+                    <h4>📝 Example Hash Strings (Click to analyze):</h4>
+
+                    <div class="example-item" onclick="setExample('hash', '5d41402abc4b2a76b9719d911017c592')">
+                        <span class="example-label">MD5 (32 hex chars)</span>
+                        5d41402abc4b2a76b9719d911017c592
+                    </div>
+
+                    <div class="example-item" onclick="setExample('hash', 'aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d')">
+                        <span class="example-label">SHA-1 (40 hex chars)</span>
+                        aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('hash', '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae')">
+                        <span class="example-label">SHA-256 (64 hex chars)</span>
+                        2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('hash', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy')">
+                        <span class="example-label">bcrypt</span>
+                        $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('hash', '$argon2id$v=19$m=65536,t=3,p=4$c2FsdDEyMzQ$RdescudvJCsgt3ub+b+dWRWJTmaaJObG')">
+                        <span class="example-label">Argon2</span>
+                        $argon2id$v=19$m=65536,t=3,p=4$c2FsdDEyMzQ$RdescudvJCsgt3ub+b+dWRWJTmaaJObG
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encryption Detection Tab -->
+            <div id="encryption-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Encrypted String:</label>
+                    <textarea id="encryption-input" placeholder="Paste your encrypted data here..."></textarea>
+                </div>
+                <button class="btn" onclick="analyzeEncryption()">🔍 Analyze Encryption</button>
+                <button class="btn btn-secondary" onclick="clearResults('encryption')">Clear</button>
+                <div id="encryption-result" class="result-box"></div>
+
+                <div class="examples">
+                    <h4>📝 Example Encrypted Strings (Click to analyze):</h4>
+
+                    <div class="example-item" onclick="setExample('encryption', 'U2FsdGVkX1/R+WzJcxgvX/Iw==')">
+                        <span class="example-label">OpenSSL AES</span>
+                        U2FsdGVkX1/R+WzJcxgvX/Iw==
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('encryption', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c')">
+                        <span class="example-label">JWT Token (HS256)</span>
+                        eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ...
+                    </div>
+
+                    <div class="example-item"
+                        onclick="setExample('encryption', '-----BEGIN PGP MESSAGE-----\nVersion: GnuPG v2\n\nhQEMA5qETcGag5w6AQgAkjdnBYH...\n-----END PGP MESSAGE-----')">
+                        <span class="example-label">PGP/GPG Message</span>
+                        -----BEGIN PGP MESSAGE-----
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decoder Tab -->
+            <div id="decoder-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Encoded String:</label>
+                    <textarea id="decoder-input"
+                        placeholder="Paste Base64, JWT, Hex, or URL-encoded string here..."></textarea>
+                </div>
+                <button class="btn" onclick="decodeString()">🔓 Decode</button>
+                <button class="btn btn-secondary" onclick="clearResults('decoder')">Clear</button>
+                <div id="decoder-result" class="result-box"></div>
+            </div>
+
+            <!-- Encoder Tab -->
+            <div id="encoder-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Text to Encode:</label>
+                    <textarea id="encoder-input" placeholder="Type any text you want to encode..."></textarea>
+                </div>
+                <button class="btn" onclick="encodeString()">🔒 Encode</button>
+                <button class="btn btn-secondary" onclick="clearResults('encoder')">Clear</button>
+                <div id="encoder-result" class="result-box"></div>
+            </div>
+
+            <!-- Password Strength Checker Tab -->
+            <div id="password-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Password to Check:</label>
+                    <input type="text" id="password-input" placeholder="Enter password..." style="min-height: 50px;">
+                </div>
+                <button class="btn" onclick="checkPasswordStrength()">💪 Check Strength</button>
+                <button class="btn btn-secondary" onclick="clearResults('password')">Clear</button>
+                <div id="password-result" class="result-box"></div>
+
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <strong>Strong Password Tips:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Use at least 12 characters</li>
+                        <li>Mix uppercase and lowercase letters</li>
+                        <li>Include numbers and special characters</li>
+                        <li>Avoid common words and patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- File Hash Calculator Tab -->
+            <div id="file-tab" class="tab-content">
+                <div class="file-drop-zone" id="fileDropZone" onclick="document.getElementById('fileInput').click()">
+                    <p>📁 Click to select file or drag and drop here</p>
+                    <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+                <div style="margin-top: 20px;">
+                    <label><input type="checkbox" checked id="hashMD5"> MD5</label>
+                    <label style="margin-left: 15px;"><input type="checkbox" checked id="hashSHA1"> SHA-1</label>
+                    <label style="margin-left: 15px;"><input type="checkbox" checked id="hashSHA256"> SHA-256</label>
+                    <label style="margin-left: 15px;"><input type="checkbox" id="hashSHA512"> SHA-512</label>
+                </div>
+                <div id="file-result" class="result-box"></div>
+            </div>
+
+            <!-- Hash Compare Tab -->
+            <div id="compare-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Hash 1:</label>
+                    <input type="text" id="compare-hash1" placeholder="Enter first hash...">
+                </div>
+                <div class="input-group">
+                    <label>Hash 2:</label>
+                    <input type="text" id="compare-hash2" placeholder="Enter second hash...">
+                </div>
+                <button class="btn" onclick="compareHashes()">⚖️ Compare</button>
+                <button class="btn btn-secondary" onclick="clearResults('compare')">Clear</button>
+                <div id="compare-result" class="result-box"></div>
+            </div>
+
+            <!-- Multi-Hash Generator Tab -->
+            <div id="multi-tab" class="tab-content">
+                <div class="input-group">
+                    <label>Enter Text to Hash:</label>
+                    <textarea id="multi-input" placeholder="Enter text to generate multiple hashes..."></textarea>
+                </div>
+                <button class="btn" onclick="generateMultipleHashes()">⚡ Generate All Hashes</button>
+                <button class="btn btn-secondary" onclick="clearResults('multi')">Clear</button>
+                <button class="btn btn-success" onclick="exportResults('multi')">💾 Export Results</button>
+                <div id="multi-result" class="result-box"></div>
+            </div>
+
+            <!-- Algorithms Reference Tab -->
+            <div id="algorithms-tab" class="tab-content">
+
+                
+                <h3>📚 Cryptographic Algorithms Reference</h3>
+
+                <h4 style="margin-top: 20px; color: var(--primary);">Hash Algorithms</h4>
+                <div class="algorithm-grid" id="hashAlgorithms"></div>
+
+                <h4 style="margin-top: 30px; color: var(--primary);">Encryption Algorithms</h4>
+                <div class="algorithm-grid" id="encryptionAlgorithms"></div>
+
+                <h4 style="margin-top: 30px; color: var(--primary);">Algorithm Comparison</h4>
+                <div style="overflow-x: auto;">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Type</th>
+                                <th>Output Size</th>
+                                <th>Speed</th>
+                                <th>Security</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="tab-content">
+                <h3>📜 Analysis History</h3>
+                <button class="btn btn-secondary btn-small" onclick="clearHistory()">🗑️ Clear History</button>
+                <div id="history-list" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== GLOBAL STATE ====================
+        let analysisHistory = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+
+        if (darkMode) {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.dark-mode-toggle').textContent = '☀️';
+        }
+
+        // ==================== ALGORITHM DEFINITIONS ====================
+
+        
+        const hashAlgorithms = [
+            { name: 'MD5', bits: 128, speed: 'Very Fast', security: 'Broken', useCase: 'Checksums only', status: 'deprecated' },
+            { name: 'SHA-1', bits: 160, speed: 'Fast', security: 'Weak', useCase: 'Legacy systems', status: 'deprecated' },
+            { name: 'SHA-224', bits: 224, speed: 'Fast', security: 'Secure', useCase: 'Certificates', status: 'current' },
+            { name: 'SHA-256', bits: 256, speed: 'Fast', security: 'Very Secure', useCase: 'General purpose', status: 'recommended' },
+            { name: 'SHA-384', bits: 384, speed: 'Fast', security: 'Very Secure', useCase: 'High security', status: 'recommended' },
+            { name: 'SHA-512', bits: 512, speed: 'Fast', security: 'Very Secure', useCase: 'Maximum security', status: 'recommended' },
+            { name: 'SHA-3', bits: 256, speed: 'Medium', security: 'Very Secure', useCase: 'Modern standard', status: 'recommended' },
+            { name: 'bcrypt', bits: 'Variable', speed: 'Slow', security: 'Very Secure', useCase: 'Password storage', status: 'recommended' },
+            { name: 'Argon2', bits: 'Variable', speed: 'Slow', security: 'Excellent', useCase: 'Password hashing', status: 'recommended' },
+            { name: 'scrypt', bits: 'Variable', speed: 'Slow', security: 'Very Secure', useCase: 'Password KDF', status: 'recommended' },
+            { name: 'BLAKE2', bits: 256, speed: 'Very Fast', security: 'Secure', useCase: 'High performance', status: 'current' },
+            { name: 'BLAKE3', bits: 256, speed: 'Extremely Fast', security: 'Secure', useCase: 'Modern apps', status: 'recommended' },
+            { name: 'RIPEMD-160', bits: 160, speed: 'Fast', security: 'Secure', useCase: 'Bitcoin addresses', status: 'current' },
+            { name: 'Whirlpool', bits: 512, speed: 'Medium', security: 'Secure', useCase: 'File integrity', status: 'current' },
+            { name: 'PBKDF2', bits: 'Variable', speed: 'Configurable', security: 'Secure', useCase: 'Key derivation', status: 'current' }
+        ];
+
+        const encryptionAlgorithms = [
+            { name: 'AES', type: 'Symmetric', keySize: '128/192/256-bit', speed: 'Very Fast', security: 'Excellent', useCase: 'Industry standard', status: 'recommended' },
+            { name: 'RSA', type: 'Asymmetric', keySize: '2048/4096-bit', speed: 'Slow', security: 'Very Secure', useCase: 'Key exchange', status: 'recommended' },
+            { name: 'ECC', type: 'Asymmetric', keySize: '256/384-bit', speed: 'Fast', security: 'Excellent', useCase: 'Mobile/IoT', status: 'recommended' },
+            { name: 'ChaCha20', type: 'Stream', keySize: '256-bit', speed: 'Very Fast', security: 'Secure', useCase: 'Mobile encryption', status: 'recommended' },
+            { name: '3DES', type: 'Symmetric', keySize: '168-bit', speed: 'Medium', security: 'Weak', useCase: 'Legacy systems', status: 'deprecated' },
+            { name: 'Blowfish', type: 'Symmetric', keySize: '32-448-bit', speed: 'Fast', security: 'Secure', useCase: 'File encryption', status: 'current' },
+            { name: 'Twofish', type: 'Symmetric', keySize: '128/192/256-bit', speed: 'Fast', security: 'Secure', useCase: 'Alternative to AES', status: 'current' },
+            { name: 'Camellia', type: 'Symmetric', keySize: '128/192/256-bit', speed: 'Fast', security: 'Secure', useCase: 'Asian markets', status: 'current' },
+            { name: 'Serpent', type: 'Symmetric', keySize: '128/192/256-bit', speed: 'Slow', security: 'Very Secure', useCase: 'Maximum security', status: 'current' },
+            { name: 'IDEA', type: 'Symmetric', keySize: '128-bit', speed: 'Fast', security: 'Secure', useCase: 'PGP encryption', status: 'current' },
+            { name: 'RC4', type: 'Stream', keySize: '40-2048-bit', speed: 'Very Fast', security: 'Broken', useCase: 'None', status: 'deprecated' },
+            { name: 'ElGamal', type: 'Asymmetric', keySize: '1024-4096-bit', speed: 'Slow', security: 'Secure', useCase: 'Digital signatures', status: 'current' },
+            { name: 'Diffie-Hellman', type: 'Key Exchange', keySize: '2048-4096-bit', speed: 'Medium', security: 'Secure', useCase: 'Key agreement', status: 'recommended' },
+            { name: 'CRYSTALS-Kyber', type: 'Post-Quantum', keySize: 'Variable', speed: 'Fast', security: 'Quantum-resistant', useCase: 'Future-proof', status: 'emerging' },
+            { name: 'RSA-OAEP', type: 'Asymmetric', keySize: '2048-4096-bit', speed: 'Slow', security: 'Very Secure', useCase: 'Secure padding', status: 'recommended' }
+        ];
+
+        const weakPasswords = ['password', '123456', '12345678', 'qwerty', 'abc123', 'monkey', '1234567', 'letmein'];
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function calculateShannonEntropy(data) {
+            if (!data || data.length === 0) return 0;
+            const charCounts = {};
+            for (let char of data) {
+                charCounts[char] = (charCounts[char] || 0) + 1;
+            }
+            let entropy = 0;
+            const totalChars = data.length;
+            for (let count of Object.values(charCounts)) {
+                const probability = count / totalChars;
+                if (probability > 0) {
+                    entropy -= probability * Math.log2(probability);
+                }
+            }
+            return parseFloat(entropy.toFixed(3));
+        }
+
+        function analyzeCharset(string) {
+            if (/^[0-9a-fA-F]+$/.test(string)) return 'hexadecimal';
+            if (/^[A-Za-z0-9+/]+=*$/.test(string)) return 'base64';
+            if (/^[A-Za-z0-9]+$/.test(string)) return 'alphanumeric';
+            if (/^[!-~]+$/.test(string)) return 'ascii_printable';
+            return 'mixed_or_binary';
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ Copied to clipboard!');
+            }).catch(() => {
+                showToast('❌ Failed to copy');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'alert alert-info';
+            toast.textContent = message;
+            toast.style.position = 'fixed';
+            toast.style.top = '20px';
+            toast.style.right = '20px';
+            toast.style.zIndex = '9999';
+            toast.style.minWidth = '200px';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2700);
+        }
+
+        function addToHistory(type, input, result) {
+            const entry = {
+                timestamp: new Date().toISOString(),
+                type: type,
+                input: input.substring(0, 100),
+                result: result
+            };
+            analysisHistory.unshift(entry);
+            if (analysisHistory.length > 50) analysisHistory.pop();
+            localStorage.setItem('analysisHistory', JSON.stringify(analysisHistory));
+            updateHistoryDisplay();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function clearResults(type) {
+            const input = document.getElementById(type + '-input');
+            if (input) input.value = '';
+            const resultBox = document.getElementById(type + '-result');
+            if (resultBox) {
+                resultBox.classList.remove('show');
+                resultBox.innerHTML = '';
+            }
+        }
+
+        function setExample(type, value) {
+            document.getElementById(type + '-input').value = value;
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', darkMode);
+            document.querySelector('.dark-mode-toggle').textContent = darkMode ? '☀️' : '🌙';
+        }
+
+        // ==================== HASH IDENTIFICATION ====================
+        function identifyHash(inputString) {
+            const cleaned = inputString.trim();
+            const length = cleaned.length;
+            const charset = analyzeCharset(cleaned);
+            const entropy = calculateShannonEntropy(cleaned);
+
+            let result = {
+                type: 'UNKNOWN',
+                category: 'Unknown',
+                algorithm: 'Not identified',
+                confidence: 0,
+                entropy: entropy,
+                length: length,
+                charset: charset,
+                description: ''
+            };
+
+            // Structured formats
+            if (cleaned.startsWith('$2a$') || cleaned.startsWith('$2b$') || cleaned.startsWith('$2y$')) {
+                return {
+                    ...result,
+                    type: 'HASH',
+                    category: 'Password Hash',
+                    algorithm: 'bcrypt',
+                    confidence: 100,
+                    description: 'Blowfish-based adaptive hash function. Industry standard for password storage.'
+                };
+            }
+            if (cleaned.startsWith('$argon2')) {
+                return {
+                    ...result,
+                    type: 'HASH',
+                    category: 'Password Hash',
+                    algorithm: 'Argon2',
+                    confidence: 100,
+                    description: 'Winner of Password Hashing Competition 2015. Memory-hard, GPU-resistant.'
+                };
+            }
+            if (cleaned.startsWith('$1$')) {
+                return { ...result, type: 'HASH', category: 'Password Hash', algorithm: 'MD5 (Unix crypt)', confidence: 100 };
+            }
+            if (cleaned.startsWith('$5$')) {
+                return { ...result, type: 'HASH', category: 'Password Hash', algorithm: 'SHA-256 (Unix crypt)', confidence: 100 };
+            }
+            if (cleaned.startsWith('$6$')) {
+                return { ...result, type: 'HASH', category: 'Password Hash', algorithm: 'SHA-512 (Unix crypt)', confidence: 100 };
+            }
+            if (cleaned.startsWith('$pbkdf2')) {
+                return { ...result, type: 'HASH', category: 'Key Derivation', algorithm: 'PBKDF2', confidence: 100 };
+            }
+            if (cleaned.startsWith('*') && length === 41 && charset === 'hexadecimal') {
+                return { ...result, type: 'HASH', category: 'Database Hash', algorithm: 'MySQL5', confidence: 100 };
+            }
+
+            // Hexadecimal hashes
+            if (charset === 'hexadecimal') {
+                const hashMap = {
+                    32: { name: 'MD5', desc: 'Cryptographically broken - do not use for security!' },
+                    40: { name: 'SHA-1', desc: 'Deprecated due to collision vulnerabilities.' },
+                    56: { name: 'SHA-224', desc: 'SHA-2 family member.' },
+                    64: { name: 'SHA-256 or BLAKE2', desc: 'SHA-256 is industry standard.' },
+                    96: { name: 'SHA-384', desc: 'Truncated SHA-512.' },
+                    128: { name: 'SHA-512 or Whirlpool', desc: 'Strong cryptographic hash.' }
+                };
+                if (hashMap[length]) {
+                    return {
+                        ...result,
+                        type: 'HASH',
+                        category: 'Cryptographic Hash',
+                        algorithm: hashMap[length].name,
+                        confidence: 95,
+                        description: hashMap[length].desc
+                    };
+                }
+            }
+
+            return result;
+        }
+
+        // ==================== ENCRYPTION IDENTIFICATION ====================
+        function identifyEncryption(inputString) {
+            const cleaned = inputString.trim();
+            const length = cleaned.length;
+            const charset = analyzeCharset(cleaned);
+            const entropy = calculateShannonEntropy(cleaned);
+
+            let result = {
+                type: 'UNKNOWN',
+                category: 'Unknown',
+                algorithm: 'Not identified',
+                confidence: 0,
+                entropy: entropy,
+                length: length,
+                charset: charset,
+                description: ''
+            };
+
+            if (cleaned.startsWith('U2FsdGVk')) {
+                return {
+                    ...result,
+                    type: 'ENCRYPTED',
+                    category: 'Symmetric Encryption',
+                    algorithm: 'AES (OpenSSL format)',
+                    confidence: 95,
+                    description: 'OpenSSL encrypted with "Salted__" prefix.'
+                };
+            }
+            if (cleaned.startsWith('-----BEGIN PGP MESSAGE-----')) {
+                return { ...result, type: 'ENCRYPTED', category: 'Public Key', algorithm: 'PGP/GPG', confidence: 100 };
+            }
+            if (cleaned.includes('.') && cleaned.split('.').length === 3) {
+                return {
+                    ...result,
+                    type: 'ENCRYPTED',
+                    category: 'Token',
+                    algorithm: 'JWT Token',
+                    confidence: 90,
+                    description: 'JSON Web Token with header.payload.signature'
+                };
+            }
+            if (entropy >= 5.5 && charset === 'base64') {
+                return { ...result, type: 'ENCRYPTED', category: 'Encrypted Data', algorithm: 'Strong encryption', confidence: 80 };
+            }
+
+            return result;
+        }
+
+        // ==================== AUTO-DETECT ====================
+        function autoDetectString() {
+            const input = document.getElementById('auto-detect-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter a string');
+                return;
+            }
+
+            const hashResult = identifyHash(input);
+            const encryptionResult = identifyEncryption(input);
+
+            let finalResult = hashResult.confidence >= encryptionResult.confidence ? hashResult : encryptionResult;
+
+            displayAutoDetectResult(finalResult, hashResult, encryptionResult);
+            addToHistory('Auto-Detect', input, finalResult.algorithm);
+        }
+
+        function displayAutoDetectResult(primary, hashResult, encryptionResult) {
+            const resultBox = document.getElementById('auto-detect-result');
+
+            let confidenceClass = primary.confidence >= 90 ? 'badge-success' :
+                primary.confidence >= 70 ? 'badge-warning' : 'badge-danger';
+
+            let warnings = '';
+            if (primary.algorithm.includes('MD5') || primary.algorithm.includes('SHA-1')) {
+                warnings = `<div class="alert alert-danger">
+                    ⚠️ <strong>Security Warning:</strong> ${primary.algorithm} is cryptographically broken.
+                </div>`;
+            }
+
+            let alternativeMatches = '';
+            if (hashResult.confidence > 50 && encryptionResult.confidence > 50) {
+                alternativeMatches = `
+                    <div class="alert alert-info">
+                        <strong>🔍 Multiple Interpretations:</strong><br>
+                        • As Hash: ${hashResult.algorithm} (${hashResult.confidence}%)<br>
+                        • As Encryption: ${encryptionResult.algorithm} (${encryptionResult.confidence}%)
+                    </div>
+                `;
+            }
+
+            resultBox.innerHTML = `
+                <h3 style="margin-bottom: 15px; color: var(--primary);">🤖 Auto-Detection Results</h3>
+                ${warnings}
+                
+                <div class="decode-output" style="background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); border: 2px solid var(--primary);">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">✅ Primary Detection</h4>
+                    <div class="result-row">
+                        <span class="result-label">Category:</span>
+                        <span class="badge badge-primary">${primary.type}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Type:</span>
+                        <span class="result-value">${primary.category}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Algorithm:</span>
+                        <span class="result-value">${primary.algorithm} 
+                            <button class="copy-btn" onclick="copyToClipboard('${primary.algorithm}')">📋</button>
+                        </span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Confidence:</span>
+                        <span class="badge ${confidenceClass}">${primary.confidence}%</span>
+                    </div>
+                    ${primary.description ? `<div class="alert alert-info">${primary.description}</div>` : ''}
+                </div>
+
+                ${alternativeMatches}
+
+                <div style="margin-top: 20px;">
+                    <h4 style="color: var(--primary);">📊 Technical Analysis</h4>
+                    <div class="result-row">
+                        <span class="result-label">Entropy:</span>
+                        <span class="result-value">${primary.entropy} bits</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Length:</span>
+                        <span class="result-value">${primary.length} characters</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Character Set:</span>
+                        <span class="result-value">${primary.charset}</span>
+                    </div>
+                </div>
+            `;
+
+            resultBox.classList.add('show');
+        }
+
+        // ==================== HASH ANALYSIS ====================
+        function analyzeHash() {
+            const input = document.getElementById('hash-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter a hash');
+                return;
+            }
+
+            const result = identifyHash(input);
+            displayHashResult('hash-result', result);
+            addToHistory('Hash Detection', input, result.algorithm);
+        }
+
+        function displayHashResult(resultId, result) {
+            const resultBox = document.getElementById(resultId);
+            let confidenceClass = result.confidence >= 90 ? 'badge-success' :
+                result.confidence >= 70 ? 'badge-warning' : 'badge-danger';
+
+            let warnings = '';
+            if (result.algorithm.includes('MD5') || result.algorithm.includes('SHA-1')) {
+                warnings = `<div class="alert alert-danger">⚠️ ${result.algorithm} is cryptographically broken.</div>`;
+            }
+
+            resultBox.innerHTML = `
+                <h3 style="color: var(--primary);">Analysis Results</h3>
+                ${warnings}
+                <div class="result-row">
+                    <span class="result-label">Type:</span>
+                    <span class="badge badge-primary">${result.type}</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Algorithm:</span>
+                    <span class="result-value">${result.algorithm} 
+                        <button class="copy-btn" onclick="copyToClipboard('${result.algorithm}')">📋</button>
+                    </span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Confidence:</span>
+                    <span class="badge ${confidenceClass}">${result.confidence}%</span>
+                </div>
+                ${result.description ? `<div class="alert alert-info">${result.description}</div>` : ''}
+                <div class="result-row">
+                    <span class="result-label">Entropy:</span>
+                    <span class="result-value">${result.entropy} bits</span>
+                </div>
+            `;
+            resultBox.classList.add('show');
+        }
+
+        function analyzeEncryption() {
+            const input = document.getElementById('encryption-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter encrypted data');
+                return;
+            }
+
+            const result = identifyEncryption(input);
+            displayHashResult('encryption-result', result);
+            addToHistory('Encryption Detection', input, result.algorithm);
+        }
+
+        // ==================== DECODER ====================
+        function detectEncodingType(input) {
+            const cleaned = input.trim();
+            if (cleaned.split('.').length === 3) return 'jwt';
+            if (/%[0-9A-Fa-f]{2}/.test(cleaned)) return 'url';
+            if (/^[0-9a-fA-F\s]+$/.test(cleaned) && cleaned.replace(/\s/g, '').length % 2 === 0) return 'hex';
+            if (/^[A-Za-z0-9+/]+=*$/.test(cleaned)) return 'base64';
+            return 'unknown';
+        }
+
+        function decodeBase64(input) {
+            try {
+                const decoded = atob(input);
+                return { success: true, type: 'Base64', decoded: decoded };
+            } catch (e) {
+                return { success: false, type: 'Base64', error: 'Invalid Base64' };
+            }
+        }
+
+        function decodeJWT(token) {
+            try {
+                const parts = token.split('.');
+                const header = JSON.parse(atob(parts[0].replace(/-/g, '+').replace(/_/g, '/')));
+                const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+                return { success: true, type: 'JWT', header, payload, signature: parts[2] };
+            } catch (e) {
+                return { success: false, type: 'JWT', error: 'Invalid JWT' };
+            }
+        }
+
+        function decodeHex(input) {
+            try {
+                const cleaned = input.replace(/\s/g, '');
+                let decoded = '';
+                for (let i = 0; i < cleaned.length; i += 2) {
+                    decoded += String.fromCharCode(parseInt(cleaned.substr(i, 2), 16));
+                }
+                return { success: true, type: 'Hexadecimal', decoded };
+            } catch (e) {
+                return { success: false, type: 'Hexadecimal', error: 'Invalid hex' };
+            }
+        }
+
+        function decodeURL(input) {
+            try {
+                return { success: true, type: 'URL Encoding', decoded: decodeURIComponent(input) };
+            } catch (e) {
+                return { success: false, type: 'URL Encoding', error: 'Invalid URL encoding' };
+            }
+        }
+
+        function performDecode(input) {
+            const type = detectEncodingType(input);
+            switch (type) {
+                case 'jwt': return decodeJWT(input);
+                case 'base64': return decodeBase64(input);
+                case 'hex': return decodeHex(input);
+                case 'url': return decodeURL(input);
+                default:
+                    const b64 = decodeBase64(input);
+                    return b64.success ? b64 : { success: false, type: 'Unknown', error: 'Unable to detect' };
+            }
+        }
+
+        function decodeString() {
+            const input = document.getElementById('decoder-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter encoded string');
+                return;
+            }
+
+            const result = performDecode(input);
+            displayDecodeResult(result);
+            addToHistory('Decoder', input, result.type);
+        }
+
+        function displayDecodeResult(result) {
+            const resultBox = document.getElementById('decoder-result');
+            if (!result.success) {
+                resultBox.innerHTML = `<h3>Failed</h3><div class="alert alert-danger">${result.error}</div>`;
+                resultBox.classList.add('show');
+                return;
+            }
+
+            let html = `<h3 style="color: var(--primary);">Decoded Result</h3><div class="badge badge-success">${result.type}</div>`;
+
+            if (result.type === 'JWT') {
+                html += `
+                    <div class="decode-output">
+                        <h4>Header</h4><pre>${JSON.stringify(result.header, null, 2)}</pre>
+                        <h4>Payload</h4><pre>${JSON.stringify(result.payload, null, 2)}</pre>
+                    </div>`;
+            } else {
+                html += `<div class="decode-output"><pre>${escapeHtml(result.decoded)}</pre></div>`;
+            }
+
+            resultBox.innerHTML = html;
+            resultBox.classList.add('show');
+        }
+
+        // ==================== ENCODER ====================
+        function encodeBase64(input) {
+            try {
+                return { success: true, type: 'Base64', encoded: btoa(input) };
+            } catch (e) {
+                return { success: false, type: 'Base64', error: 'Non-ASCII characters' };
+            }
+        }
+
+        function encodeHex(input) {
+            let hex = '';
+            for (let i = 0; i < input.length; i++) {
+                hex += input.charCodeAt(i).toString(16).padStart(2, '0');
+            }
+            return { success: true, type: 'Hexadecimal', encoded: hex };
+        }
+
+        function encodeURL(input) {
+            return { success: true, type: 'URL Encoding', encoded: encodeURIComponent(input) };
+        }
+
+        function encodeString() {
+            const input = document.getElementById('encoder-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter text');
+                return;
+            }
+
+            const results = { base64: encodeBase64(input), hex: encodeHex(input), url: encodeURL(input) };
+            displayEncodeResult(results);
+            addToHistory('Encoder', input, 'Multiple formats');
+        }
+
+        function displayEncodeResult(results) {
+            const resultBox = document.getElementById('encoder-result');
+            let html = '<h3 style="color: var(--primary);">Encoded Results</h3>';
+
+            for (let key in results) {
+                const r = results[key];
+                if (r.success) {
+                    html += `<div class="decode-output"><h4>${r.type}</h4><pre>${r.encoded}</pre>
+                        <button class="copy-btn" onclick="copyToClipboard('${r.encoded}')">📋</button></div>`;
+                }
+            }
+
+            resultBox.innerHTML = html;
+            resultBox.classList.add('show');
+        }
+
+        // ==================== PASSWORD STRENGTH ====================
+        function checkPasswordStrength() {
+            const password = document.getElementById('password-input').value;
+            if (!password) {
+                showToast('⚠️ Please enter password');
+                return;
+            }
+
+            let score = 0;
+            let feedback = [];
+
+            if (password.length >= 12) { score += 25; feedback.push('✅ Good length'); }
+            else if (password.length >= 8) { score += 15; feedback.push('⚠️ Minimum length'); }
+            else { feedback.push('❌ Too short'); }
+
+            if (/[a-z]/.test(password)) { score += 10; feedback.push('✅ Lowercase'); }
+            if (/[A-Z]/.test(password)) { score += 10; feedback.push('✅ Uppercase'); }
+            if (/[0-9]/.test(password)) { score += 10; feedback.push('✅ Numbers'); }
+            if (/[^A-Za-z0-9]/.test(password)) { score += 15; feedback.push('✅ Special chars'); }
+
+            if (weakPasswords.some(weak => password.toLowerCase().includes(weak))) {
+                score -= 20;
+                feedback.push('❌ Weak pattern');
+            }
+
+            const entropy = calculateShannonEntropy(password);
+            if (entropy > 4) { score += 20; feedback.push('✅ High entropy'); }
+
+            score = Math.max(0, Math.min(100, score));
+            let strength = score >= 80 ? 'Strong' : score >= 60 ? 'Good' : score >= 40 ? 'Fair' : 'Weak';
+            let strengthClass = score >= 80 ? 'strength-strong' : score >= 60 ? 'strength-good' :
+                score >= 40 ? 'strength-fair' : 'strength-weak';
+
+            displayPasswordStrength(score, strength, strengthClass, feedback);
+            addToHistory('Password Check', '***', strength);
+        }
+
+        function displayPasswordStrength(score, strength, strengthClass, feedback) {
+            const resultBox = document.getElementById('password-result');
+
+            resultBox.innerHTML = `
+                <h3 style="color: var(--primary);">Password Strength</h3>
+                <div class="result-row">
+                    <span class="result-label">Strength:</span>
+                    <span class="badge badge-${strength === 'Strong' ? 'success' : 'warning'}">${strength} (${score}/100)</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill ${strengthClass}" style="width: ${score}%"></div>
+                </div>
+                <div style="margin-top: 15px;">
+                    ${feedback.map(f => `<div>${f}</div>`).join('')}
+                </div>
+            `;
+
+            resultBox.classList.add('show');
+        }
+
+        // ==================== FILE HASH ====================
+        async function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const resultBox = document.getElementById('file-result');
+            resultBox.innerHTML = '<div class="loading"></div> Calculating...';
+            resultBox.classList.add('show');
+
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                let results = [];
+
+                if (document.getElementById('hashSHA1').checked) {
+                    const hash = await crypto.subtle.digest('SHA-1', arrayBuffer);
+                    results.push({ algo: 'SHA-1', hash: arrayToHex(hash) });
+                }
+
+                if (document.getElementById('hashSHA256').checked) {
+                    const hash = await crypto.subtle.digest('SHA-256', arrayBuffer);
+                    results.push({ algo: 'SHA-256', hash: arrayToHex(hash) });
+                }
+
+                if (document.getElementById('hashSHA512').checked) {
+                    const hash = await crypto.subtle.digest('SHA-512', arrayBuffer);
+                    results.push({ algo: 'SHA-512', hash: arrayToHex(hash) });
+                }
+
+                displayFileHashResults(file.name, file.size, results);
+                addToHistory('File Hash', file.name, 'Multiple algorithms');
+            } catch (error) {
+                resultBox.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        function arrayToHex(buffer) {
+            return Array.from(new Uint8Array(buffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function displayFileHashResults(filename, filesize, results) {
+            const resultBox = document.getElementById('file-result');
+
+            let html = `
+                <h3 style="color: var(--primary);">File Hash Results</h3>
+                <div class="result-row">
+                    <span class="result-label">Filename:</span>
+                    <span class="result-value">${escapeHtml(filename)}</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Size:</span>
+                    <span class="result-value">${(filesize / 1024).toFixed(2)} KB</span>
+                </div>
+            `;
+
+            results.forEach(r => {
+                html += `<div class="decode-output"><h4>${r.algo}</h4><pre>${r.hash}</pre>
+                    <button class="copy-btn" onclick="copyToClipboard('${r.hash}')">📋</button></div>`;
+            });
+
+            resultBox.innerHTML = html;
+        }
+
+        // Drag and drop
+        const fileDropZone = document.getElementById('fileDropZone');
+        if (fileDropZone) {
+            fileDropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileDropZone.classList.add('dragover');
+            });
+            fileDropZone.addEventListener('dragleave', () => fileDropZone.classList.remove('dragover'));
+            fileDropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileDropZone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('fileInput').files = files;
+                    handleFileSelect({ target: { files: files } });
+                }
+            });
+        }
+
+        // ==================== HASH COMPARISON ====================
+        function compareHashes() {
+            const hash1 = document.getElementById('compare-hash1').value.trim();
+            const hash2 = document.getElementById('compare-hash2').value.trim();
+
+            if (!hash1 || !hash2) {
+                showToast('⚠️ Please enter both hashes');
+                return;
+            }
+
+            const match = hash1.toLowerCase() === hash2.toLowerCase();
+            const resultBox = document.getElementById('compare-result');
+
+            resultBox.innerHTML = `
+                <h3 style="color: var(--primary);">Comparison Result</h3>
+                <div class="alert ${match ? 'alert-success' : 'alert-danger'}">
+                    ${match ? '✅ <strong>MATCH</strong>' : '❌ <strong>MISMATCH</strong>'}
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Length Match:</span>
+                    <span class="result-value">${hash1.length === hash2.length ? '✅' : '❌'} (${hash1.length} vs ${hash2.length})</span>
+                </div>
+            `;
+
+            resultBox.classList.add('show');
+            addToHistory('Hash Compare', 'Two hashes', match ? 'Match' : 'Mismatch');
+        }
+
+        // ==================== MULTI-HASH ====================
+        async function generateMultipleHashes() {
+            const input = document.getElementById('multi-input').value;
+            if (!input.trim()) {
+                showToast('⚠️ Please enter text');
+                return;
+            }
+
+            const resultBox = document.getElementById('multi-result');
+            resultBox.innerHTML = '<div class="loading"></div> Generating...';
+            resultBox.classList.add('show');
+
+            try {
+                const encoder = new TextEncoder();
+                const data = encoder.encode(input);
+
+                const results = [
+                    { algo: 'SHA-1', hash: await crypto.subtle.digest('SHA-1', data) },
+                    { algo: 'SHA-256', hash: await crypto.subtle.digest('SHA-256', data) },
+                    { algo: 'SHA-384', hash: await crypto.subtle.digest('SHA-384', data) },
+                    { algo: 'SHA-512', hash: await crypto.subtle.digest('SHA-512', data) }
+                ];
+
+                displayMultiHashResults(results);
+                addToHistory('Multi-Hash', input, 'Multiple algorithms');
+            } catch (error) {
+                resultBox.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayMultiHashResults(results) {
+            const resultBox = document.getElementById('multi-result');
+            let html = '<h3 style="color: var(--primary);">Generated Hashes</h3>';
+
+            results.forEach(r => {
+                const hexHash = arrayToHex(r.hash);
+                html += `<div class="decode-output"><h4>${r.algo}</h4><pre>${hexHash}</pre>
+                    <button class="copy-btn" onclick="copyToClipboard('${hexHash}')">📋</button></div>`;
+            });
+
+            resultBox.innerHTML = html;
+        }
+
+        function exportResults(type) {
+            const resultBox = document.getElementById(type + '-result');
+            if (!resultBox.innerHTML) {
+                showToast('⚠️ No results to export');
+                return;
+            }
+
+            const text = resultBox.innerText;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hash-results-${Date.now()}.txt`;
+            a.click();
+            showToast('✅ Exported!');
+        }
+
+        // ==================== ALGORITHMS ====================
+        function initializeAlgorithmsTab() {
+            const hashContainer = document.getElementById('hashAlgorithms');
+            hashContainer.innerHTML = hashAlgorithms.map(algo => `
+                <div class="algorithm-card">
+                    <h4>${algo.name}</h4>
+                    <p><strong>Size:</strong> ${algo.bits} bits</p>
+                    <p><strong>Speed:</strong> ${algo.speed}</p>
+                    <p><strong>Security:</strong> ${algo.security}</p>
+                    <p><strong>Use:</strong> ${algo.useCase}</p>
+                    <span class="badge ${algo.status === 'recommended' ? 'badge-success' :
+                    algo.status === 'deprecated' ? 'badge-danger' : 'badge-info'}">
+                        ${algo.status.toUpperCase()}
+                    </span>
+                </div>
+            `).join('');
+
+            const encContainer = document.getElementById('encryptionAlgorithms');
+            encContainer.innerHTML = encryptionAlgorithms.map(algo => `
+                <div class="algorithm-card">
+                    <h4>${algo.name}</h4>
+                    <p><strong>Type:</strong> ${algo.type}</p>
+                    <p><strong>Key:</strong> ${algo.keySize}</p>
+                    <p><strong>Speed:</strong> ${algo.speed}</p>
+                    <p><strong>Security:</strong> ${algo.security}</p>
+                    <span class="badge ${algo.status === 'recommended' ? 'badge-success' :
+                    algo.status === 'deprecated' ? 'badge-danger' : 'badge-info'}">
+                        ${algo.status.toUpperCase()}
+                    </span>
+                </div>
+            `).join('');
+
+            const tableBody = document.getElementById('comparisonTableBody');
+            const allAlgos = [
+                ...hashAlgorithms.slice(0, 8).map(a => ({ ...a, category: 'Hash' })),
+                ...encryptionAlgorithms.slice(0, 7).map(a => ({ ...a, category: 'Encryption', bits: a.keySize }))
+            ];
+
+            // *** Full 30 Cryptographic Algorithm Reference ***
+const algorithmDetails = {
+  "MD5": { definition: "Produces 128-bit hashes (1991).", implementation: "Pads to 512-bit blocks, 64 operations, outputs 128 bits.", example: { input: "hello", output: "5d41402abc4b2a76b9719d911017c592", explanation: "Fast checksum, broken security." }, security: "BROKEN — Collisions found, avoid use.", code: "const hash = CryptoJS.MD5('hello').toString();" },
+  "SHA-1": { definition: "160-bit NSA hash (1995).", implementation: "Processes in 512-bit blocks over 80 rounds.", example: { input: "hello", output: "aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d", explanation: "Deprecated, weak." }, security: "DEPRECATED — Collision known (2017).", code: "const hash = await crypto.subtle.digest('SHA-1', data);" },
+  "SHA-224": { definition: "Truncated SHA-256 (224-bit).", implementation: "Same as SHA-256, with different initialization values.", example: { input: "hello", output: "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e88", explanation: "Space-efficient variant." }, security: "SECURE — used for certificates.", code: "const hash = crypto.createHash('sha224').update('text').digest('hex');" },
+  "SHA-256": { definition: "256-bit secure industry hash.", implementation: "64 rounds per block, 512-bit chunks.", example: { input: "hello", output: "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824" }, security: "SECURE — standard for authentication.", code: "const hash = await crypto.subtle.digest('SHA-256', data);" },
+  "SHA-384": { definition: "384-bit truncation of SHA-512.", implementation: "Operates on 1024-bit message blocks.", example: { input: "hello", output: "59e1748777448c69de6b800d7a33bbfb9ff1b463..." }, security: "VERY SECURE — TLS, PGP certified.", code: "const hash = await crypto.subtle.digest('SHA-384', data);" },
+  "SHA-512": { definition: "512-bit variant in SHA-2 family.", implementation: "Uses 64-bit operations on 1024-bit blocks.", example: { input: "hello", output: "9b71d224..." }, security: "VERY SECURE — strongest conventional SHA.", code: "const hash = await crypto.subtle.digest('SHA-512', data);" },
+  "SHA-3": { definition: "Keccak sponge cryptographic hash.", implementation: "Absorb, permute, squeeze structure.", example: { input: "hello", output: "3338be694f50c5f338814986cdf068..." }, security: "VERY SECURE — modern SHA variant.", code: "const hash = sha3_256.create().update('hello').hex();" },
+  "bcrypt": { definition: "Password hashing using Blowfish.", implementation: "Salting + work factor 2^cost.", example: { input: "password", output: "$2b$12$...." }, security: "RECOMMENDED — industry-standard for passwords.", code: "const hash = await bcrypt.hash('password', 12);" },
+  "Argon2": { definition: "Memory-hard password hashing (PHC 2015).", implementation: "Combines time, memory, and parallelism.", example: { input: "password", output: "argon2id$v=19$..." }, security: "EXCELLENT — OWASP approved, modern best practice.", code: "const hash = await argon2.hash('text');" },
+  "scrypt": { definition: "Memory-hard, key derivation KDF.", implementation: "High RAM requirement to slow GPU attacks.", example: { input: "password", output: "fdbabe1c9d347..." }, security: "VERY SECURE — standard for wallets.", code: "const key = crypto.scryptSync('pwd', 'salt', 64);" },
+  "BLAKE2": { definition: "High-speed alternative to SHA-2.", implementation: "Parallel rounds, variable digest length.", example: { input: "hello", output: "324dcf027dd4a3..." }, security: "SECURE — used in modern systems.", code: "const hash = blake.blake2bHex('message');" },
+  "BLAKE3": { definition: "Next-gen parallel hash (2020).", implementation: "Tree mode, extremely fast and multithreaded.", example: { input: "hello", output: "ea8f163db386..." }, security: "SECURE — modern recommended.", code: "const hash = blake3.hash('hello').toString('hex');" },
+  "RIPEMD-160": { definition: "160-bit alternative to SHA-1.", implementation: "Dual-line message compression.", example: { input: "hello", output: "108f07b838241..." }, security: "SECURE — Bitcoin address hash layer.", code: "const hash = new RIPEMD160().update('hello').digest('hex');" },
+  "Whirlpool": { definition: "AES-based 512-bit hash.", implementation: "Block cipher with 10 rounds.", example: { input: "hello", output: "0a25f55d73..." }, security: "SECURE — but less widespread adoption.", code: "const hash = whirlpool('hello');" },
+  "PBKDF2": { definition: "HMAC-based key derivation (RFC 8018).", implementation: "Iterations increase brute-force cost.", example: { input: "password", output: "pbkdf2-hash..." }, security: "SECURE — Argon2 preferred modern alternative.", code: "crypto.pbkdf2Sync('pwd', 'salt', 100000, 64, 'sha256');" },
+  "AES": { definition: "Symmetric block cipher (128/192/256-bit).", implementation: "Rounds (10–14) with key substitution-mixing.", example: { input: "data", output: "Encrypted text" }, security: "EXCELLENT — global encryption standard.", code: "const cipher = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, data);" },
+  "RSA": { definition: "Public-key asymmetric encryption.", implementation: "Key pair from two large primes.", example: { input: "plaintext", output: "ciphertext..." }, security: "SECURE — 2048-bit minimum keys.", code: "crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pubKey, data);" },
+  "ECC": { definition: "Elliptic Curve public-key encryption.", implementation: "Uses algebraic elliptic curves.", example: { input: "key exchange", output: "shared secret" }, security: "EXCELLENT — strong mobile crypto.", code: "crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' });" },
+  "ChaCha20": { definition: "Stream cipher alternative to AES.", implementation: "20-round mixing function.", example: { input: "plaintext", output: "ciphertext..." }, security: "SECURE — used in WireGuard, TLS 1.3.", code: "chacha20.encrypt(key, nonce, data);" },
+  "3DES": { definition: "Triple DES (encrypt-dec-encrypt).", implementation: "Applies DES thrice with 3 keys.", example: { input: "text", output: "encrypted..." }, security: "DEPRECATED — replaced by AES.", code: "Not Recommended (use AES instead)." },
+  "Blowfish": { definition: "64-bit symmetric cipher.", implementation: "Feistel network with 16 rounds.", example: { input: "text", output: "encrypted..." }, security: "LIMITED — used by bcrypt internally.", code: "bf.encrypt(data);" },
+  "Twofish": { definition: "128-bit Feistel cipher, AES finalist.", implementation: "Key-dependent S-boxes across 16 rounds.", example: { input: "text", output: "ciphertext" }, security: "SECURE — viable AES alternative.", code: "twofish.encrypt(plain, key);" },
+  "Camellia": { definition: "Japanese AES-equivalent cipher.", implementation: "18 or 24 rounds variant.", example: { input: "text", output: "cipher..." }, security: "SECURE — regional standard.", code: "camellia.encrypt(data, key);" },
+  "Serpent": { definition: "AES finalist prioritizing safety.", implementation: "32 rounds, S-box design.", example: { input: "text", output: "encrypted..." }, security: "VERY SECURE — slower than AES.", code: "serpent.encrypt(key, plain);" },
+  "IDEA": { definition: "International Data Encryption Algorithm.", implementation: "64-bit block cipher, 8.5 rounds.", example: { input: "text", output: "cipher" }, security: "SECURE — legacy usage (PGP).", code: "idea.encrypt(data, key);" },
+  "RC4": { definition: "Stream cipher (1990s).", implementation: "Key-scheduling + XOR keystream.", example: { input: "data", output: "cipher" }, security: "BROKEN — unsafe, discontinued.", code: "Do not use RC4 — insecure." },
+  "ElGamal": { definition: "Asymmetric encryption (logarithm-based).", implementation: "Two-part ciphertext (c1, c2).", example: { input: "text", output: "c1,c2" }, security: "SECURE — but double ciphertext size.", code: "elgamal.encrypt(pubKey, msg);" },
+  "Diffie-Hellman": { definition: "Key exchange algorithm.", implementation: "Creates shared secrets over open channels.", example: { input: "keys", output: "shared secret" }, security: "SECURE — basis for TLS/VPN.", code: "crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' });" },
+  "CRYSTALS-Kyber": { definition: "Post-quantum lattice encryption.", implementation: "Polynomial-based resistant construction.", example: { input: "public key", output: "shared secret" }, security: "QUANTUM-RESISTANT — future-proof.", code: "kyber.KeyGen(768); // PQ encryption" },
+  "RSA-OAEP": { definition: "RSA variant with OAEP padding.", implementation: "Adds random masking to RSA encryption.", example: { input: "plaintext", output: "ciphertext..." }, security: "VERY SECURE — safe RSA mode.", code: "crypto.subtle.encrypt({ name:'RSA-OAEP' }, publicKey, data);" },
+};
+
+// Initialize algorithm cards on page load
+document.addEventListener("DOMContentLoaded", initializeAlgorithmsTab);
+
+function initializeAlgorithmsTab() {
+            const algorithmList = document.getElementById('algorithm-list');
+            if (!algorithmList) return;
+
+            let html = '';
+            for (const key in algorithmDetails) {
+                const detail = algorithmDetails[key];
+                html += `
+                    <div class="algorithm-card" onclick="showAlgorithmDetails('${key}')">
+                        <h4>${detail.name}</h4>
+                        <p><strong>Type:</strong> ${detail.type}</p>
+                        <p><strong>Length:</strong> ${detail.length}</p>
+                        <span class="badge badge-${detail.security}">${detail.security.toUpperCase()}</span>
+                        <p style="color:var(--primary);margin-top:10px;font-weight:bold">Click for details →</p>
+                    </div>
+                `;
+            }
+            algorithmList.innerHTML = html;
+        }
+
+        function showAlgorithmDetails(key) {
+            const detail = algorithmDetails[key];
+            const modal = document.getElementById('algorithm-modal');
+            document.getElementById('modal-title').innerText = detail.name;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="modal-section">
+                    <h3>Overview</h3>
+                    <p>${detail.description}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Specifications</h3>
+                    <p><strong>Type:</strong> ${detail.type}</p>
+                    <p><strong>Output Length:</strong> ${detail.length}</p>
+                    <p><strong>Security Status:</strong> <span class="badge badge-${detail.security}">${detail.security.toUpperCase()}</span></p>
+                </div>
+                <div class="modal-section">
+                    <h3>Usage Note</h3>
+                    <div class="alert alert-info">
+                        Always use modern, strong algorithms (like SHA-256 or Argon2 for passwords) for new systems. Avoid MD5/SHA-1 for security-critical functions.
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('algorithm-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function (event) {
+            const modal = document.getElementById('algorithm-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+            tableBody.innerHTML = allAlgos.map(algo => `
+                <tr>
+                    <td><strong>${algo.name}</strong></td>
+                    <td>${algo.category}</td>
+                    <td>${algo.bits || algo.keySize}</td>
+                    <td>${algo.speed}</td>
+                    <td>${algo.security}</td>
+                    <td>${algo.useCase}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== HISTORY ====================
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('history-list');
+            if (!historyList) return;
+
+            if (analysisHistory.length === 0) {
+                historyList.innerHTML = '<p>No history yet.</p>';
+                return;
+            }
+
+            historyList.innerHTML = analysisHistory.map((entry) => `
+                <div class="history-item">
+                    <strong>${entry.type}</strong> - ${new Date(entry.timestamp).toLocaleString()}<br>
+                    <small>${escapeHtml(entry.input.substring(0, 50))}${entry.input.length > 50 ? '...' : ''}</small><br>
+                    <small style="color: var(--primary);">Result: ${entry.result}</small>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            if (confirm('Clear all history?')) {
+                analysisHistory = [];
+                localStorage.removeItem('analysisHistory');
+                updateHistoryDisplay();
+                showToast('✅ History cleared');
+            }
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeAlgorithmsTab();
+            updateHistoryDisplay();
+        });
+
+
+        
+    </script>
+</body>
+
+</html>
